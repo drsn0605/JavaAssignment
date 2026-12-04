@@ -5,7 +5,7 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.ProductDto;
 import com.example.demo.model.Category;
@@ -14,7 +14,7 @@ import com.example.demo.payload.ResourceNotFoundException;
 import com.example.demo.repo.ProductRepo;
 import com.example.demo.service.ProductService;
 
-@RestControllerAdvice
+@Service
 public class ProductServiceImpl implements ProductService{
 
 	@Autowired

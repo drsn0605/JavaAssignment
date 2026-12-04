@@ -5,7 +5,7 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.CategoryDto;
 import com.example.demo.model.Category;
@@ -13,7 +13,7 @@ import com.example.demo.payload.ResourceNotFoundException;
 import com.example.demo.repo.CategoryRepo;
 import com.example.demo.service.CategoryService;
 
-@RestControllerAdvice
+@Service
 public class CategoryServiceImpl implements CategoryService{
 
 	@Autowired

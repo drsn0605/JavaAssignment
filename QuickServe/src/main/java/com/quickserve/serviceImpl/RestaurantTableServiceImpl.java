@@ -40,14 +40,14 @@ public class RestaurantTableServiceImpl implements RestaurantTableService {
 	@Override
 	public RestaurantTableDto getTableById(Long id) {
 		RestaurantTable table = repo.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException("RestaurantTable", "Long", id));
+				.orElseThrow(() -> new ResourceNotFoundException("RestaurantTable", "id", id));
 		return mapper.map(table, RestaurantTableDto.class);
 	}
 
 	@Override
 	public void destroy(Long id) {
 		RestaurantTable table = repo.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException("RestaurantTable", "Long", id));
+				.orElseThrow(() -> new ResourceNotFoundException("RestaurantTable", "id", id));
 		repo.delete(table);
 
 	}

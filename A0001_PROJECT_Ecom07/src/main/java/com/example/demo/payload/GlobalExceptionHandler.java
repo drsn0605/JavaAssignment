@@ -9,11 +9,19 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
 	@ExceptionHandler(ResourceNotFoundException.class)
-	public ResponseEntity<APIErr> ResourceNotFoundExceptionHandler(ResourceNotFoundException e) {
+	public ResponseEntity<ApiResponse> ResourceNotFoundExceptionHandler(ResourceNotFoundException e) {
 //		e.getMessage();
-		APIErr err = new APIErr();
+		ApiResponse err = new ApiResponse();
 		err.setSuccess(false);
 		err.setMessage(e.getMessage());
 		return new ResponseEntity<>(err , HttpStatus.NOT_FOUND);
+	}
+	
+	@ExceptionHandler(DuplicateResourceException.class)
+	public ResponseEntity<ApiResponse> DuplicateResourceExceptionHandler(DuplicateResourceException e) {
+		ApiResponse err = new ApiResponse();
+		err.setSuccess(false);
+		err.setMessage(e.getMessage());
+		return new ResponseEntity<>(err, HttpStatus.CONFLICT);
 	}
 }

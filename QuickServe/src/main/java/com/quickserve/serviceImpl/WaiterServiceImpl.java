@@ -52,13 +52,13 @@ public class WaiterServiceImpl implements WaiterService {
 
     @Override
     public WaiterDto getWaiterById(Long id) {
-        Waiter waiter = repo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Waiter", "Long", id));
+        Waiter waiter = repo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Waiter", "id", id));
         return mapper.map(waiter, WaiterDto.class);
     }
 
     @Override
     public void deleteWaiter(Long id) {
-        Waiter waiter = repo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Waiter", "Long", id));
+        Waiter waiter = repo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Waiter", "id", id));
         waiter.setActive(false);
         repo.save(waiter);
         

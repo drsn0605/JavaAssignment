@@ -1,9 +1,13 @@
 package com.example.demo.payload;
 
-public class APIErr {
+public class ApiResponse {
 
 	private boolean success;
 	private String message;
+	
+	public ApiResponse() {
+		// TODO Auto-generated constructor stub
+	}
 	
 	public boolean isSuccess() {
 		return success;
