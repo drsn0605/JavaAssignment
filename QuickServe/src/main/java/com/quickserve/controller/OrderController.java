@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import com.quickserve.dto.OrderDto;
 import com.quickserve.entity.OrderStatus;
 import com.quickserve.service.OrderService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/orders")
@@ -19,7 +20,7 @@ public class OrderController {
     private OrderService orderService;
 
     @PostMapping
-    public ResponseEntity<OrderDto> createOrder(@RequestBody OrderDto dto) {
+    public ResponseEntity<OrderDto> createOrder(@Valid @RequestBody OrderDto dto) {
         OrderDto created = orderService.createOrder(dto);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }

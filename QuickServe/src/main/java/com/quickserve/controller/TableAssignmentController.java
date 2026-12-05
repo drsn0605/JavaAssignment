@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.quickserve.dto.TableAssignmentDto;
 import com.quickserve.service.TableAssignmentService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/assignments")
@@ -19,7 +20,7 @@ public class TableAssignmentController {
 
     // Assign Table to Waiter
     @PostMapping("/")
-    public ResponseEntity<TableAssignmentDto> assignTable(@RequestBody TableAssignmentDto dto) {
+    public ResponseEntity<TableAssignmentDto> assignTable(@Valid @RequestBody TableAssignmentDto dto) {
         TableAssignmentDto assigned = service.assignTable(dto);
         return new ResponseEntity<>(assigned, HttpStatus.CREATED);
     }

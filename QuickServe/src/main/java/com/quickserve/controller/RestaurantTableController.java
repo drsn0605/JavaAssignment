@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.quickserve.dto.RestaurantTableDto;
 import com.quickserve.service.RestaurantTableService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/tables")
@@ -19,7 +20,7 @@ public class RestaurantTableController {
 
 	// Create Restaurant Table
 	@PostMapping("/")
-	public ResponseEntity<RestaurantTableDto> addTable(@RequestBody RestaurantTableDto dto) {
+	public ResponseEntity<RestaurantTableDto> addTable(@Valid @RequestBody RestaurantTableDto dto) {
 		RestaurantTableDto created = service.addTable(dto);
 		return new ResponseEntity<>(created, HttpStatus.CREATED);
 	}

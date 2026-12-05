@@ -6,7 +6,9 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.quickserve.dto.OrderDto;
 import com.quickserve.entity.Order;
@@ -77,6 +79,24 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public OrderDto updateOrderStatus(Long id, OrderStatus status) {
         Order order = orderRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Order", "id", id));
+        
+//      This code protects the order’s status from invalid cancellation changes:
+//      - If the order is already CANCELLED, it rejects any further status change with 409 Conflict. A cancelled order stays cancelled.
+//      - If someone tries to cancel an order that is not PENDING—for example, it’s PREPARING—it rejects the cancellation with 409 Conflict. 
+//      Under this rule, only pending orders can be cancelled.
+//      order.getStatus() is the order’s current status. status is the new status requested by the API.
+
+        if (order.getStatus() == OrderStatus.CANCELLED) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "A cancelled order cannot be changed");
+        }
+
+        if (status == OrderStatus.CANCELLED
+                && order.getStatus() != OrderStatus.PENDING) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Only pending orders can be cancelled");
+        }
+             
         order.setStatus(status);
         return toDto(orderRepo.save(order));
     }

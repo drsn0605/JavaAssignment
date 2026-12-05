@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.quickserve.dto.MenuItemDto;
 import com.quickserve.service.MenuItemService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/menu-items")
@@ -18,7 +19,7 @@ public class MenuItemController {
     private MenuItemService menuItemService;
 
     @PostMapping
-    public ResponseEntity<MenuItemDto> addMenuItem(@RequestBody MenuItemDto dto) {
+    public ResponseEntity<MenuItemDto> addMenuItem(@Valid @RequestBody MenuItemDto dto) {
         MenuItemDto created = menuItemService.addMenuItem(dto);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
@@ -34,7 +35,7 @@ public class MenuItemController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MenuItemDto> updateMenuItem(@PathVariable Long id, @RequestBody MenuItemDto dto) {
+    public ResponseEntity<MenuItemDto> updateMenuItem(@PathVariable Long id, @Valid @RequestBody MenuItemDto dto) {
         return ResponseEntity.ok(menuItemService.updateMenuItem(id, dto));
     }
 

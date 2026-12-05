@@ -3,11 +3,17 @@ package com.quickserve.dto;
 import java.time.LocalDateTime;
 
 import com.quickserve.entity.OrderStatus;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class OrderDto {
 
 	private Long id;
-    private Long waiterId;
+	@NotNull(message = "Waiter ID is required")
+	@Positive(message = "Waiter ID must be positive")
+	private Long waiterId;
+    @NotNull(message = "Restaurant table ID is required")
+    @Positive(message = "Restaurant table ID must be positive")
     private Long restaurantTableId;
     private LocalDateTime createdAt;
     private OrderStatus status = OrderStatus.PENDING;

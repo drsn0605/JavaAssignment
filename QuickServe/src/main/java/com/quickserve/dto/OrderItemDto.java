@@ -2,11 +2,24 @@ package com.quickserve.dto;
 
 import java.math.BigDecimal;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class OrderItemDto {
 
     private Long id;
+    
+    @NotNull(message = "Order ID is required")
+    @Positive(message = "Order ID must be positive")
     private Long orderId;
+    
+    @NotNull(message = "Menu item ID is required")
+    @Positive(message = "Menu item ID must be positive")
     private Long menuItemId;
+    
+    @NotNull(message = "Quantity is required")
+    @Min(value = 1, message = "Quantity must be at least 1")
     private Integer quantity;
     private BigDecimal unitPrice;
 

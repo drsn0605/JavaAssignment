@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.quickserve.dto.WaiterDto;
 import com.quickserve.service.WaiterService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/waiters")
@@ -19,7 +20,7 @@ public class WaiterController {
 
     // Add Waiter
     @PostMapping("/")
-    public ResponseEntity<WaiterDto> addWaiter(@RequestBody WaiterDto dto) {
+    public ResponseEntity<WaiterDto> addWaiter(@Valid @RequestBody WaiterDto dto) {
         WaiterDto created = service.addWaiter(dto);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }

@@ -5,11 +5,14 @@ import java.time.LocalDateTime;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.quickserve.dto.BillDto;
 import com.quickserve.entity.Bill;
 import com.quickserve.entity.Order;
+import com.quickserve.entity.OrderStatus;
 import com.quickserve.payload.ResourceNotFoundException;
 import com.quickserve.repo.BillRepo;
 import com.quickserve.repo.OrderItemRepo;
@@ -34,6 +37,13 @@ public class BillServiceImpl implements BillService {
     @Override
     public BillDto createBill(Long orderId) {
         Order order = orderRepo.findById(orderId).orElseThrow(() -> new ResourceNotFoundException("Order", "id", orderId));
+        
+        //status check 
+        if (order.getStatus() == OrderStatus.CANCELLED) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Cannot create a bill for a cancelled order");
+        }
+        
         BigDecimal total = orderItemRepo.findByOrder_Id(orderId)
                 .stream()
                 .map(item -> item.getUnitPrice()

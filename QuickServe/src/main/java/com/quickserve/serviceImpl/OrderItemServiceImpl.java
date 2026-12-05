@@ -5,12 +5,15 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.quickserve.dto.OrderItemDto;
 import com.quickserve.entity.MenuItem;
 import com.quickserve.entity.Order;
 import com.quickserve.entity.OrderItem;
+import com.quickserve.entity.OrderStatus;
 import com.quickserve.payload.ResourceNotFoundException;
 import com.quickserve.repo.MenuItemRepo;
 import com.quickserve.repo.OrderItemRepo;
@@ -34,7 +37,17 @@ public class OrderItemServiceImpl implements OrderItemService {
 
     @Override
     public OrderItemDto addOrderItem(OrderItemDto dto) {
-        Order order = orderRepo.findById(dto.getOrderId()).orElseThrow(() -> new ResourceNotFoundException("Order", "id", dto.getOrderId()));
+        //loads the order 
+    	Order order = orderRepo.findById(dto.getOrderId()).orElseThrow(
+        		() -> new ResourceNotFoundException("Order", "id", dto.getOrderId()));      
+        
+    	//status check
+        if (order.getStatus() == OrderStatus.CANCELLED) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Cannot add items to a cancelled order");
+        }
+        
+        //saving the item:
         MenuItem menuItem = menuItemRepo.findById(dto.getMenuItemId()).orElseThrow(() -> new ResourceNotFoundException("MenuItem", "id", dto.getMenuItemId()));
         OrderItem orderItem = new OrderItem();
         orderItem.setOrder(order);

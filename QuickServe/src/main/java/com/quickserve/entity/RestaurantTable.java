@@ -1,6 +1,9 @@
 package com.quickserve.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name="restaurant_table")
@@ -10,11 +13,15 @@ public class RestaurantTable {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;                 //Unique database ID
 	
+	@NotNull(message = "Table number is required")
+	@Min(value = 1, message = "Table number must be at least 1")
+	@Max(value = 50, message = "Table number must be at most 50")
 	@Column(name="table_number", unique = true, nullable = false)
 	private Integer tableNumber;     //	Table number (1–50)
 	
 	private boolean active = true;     //	Whether the restaurant uses this table
 	
+	@NotNull(message = "Table status is required")
 	private TableStatus status = TableStatus.AVAILABLE;     //	Current table availability
 	
 	public RestaurantTable() {

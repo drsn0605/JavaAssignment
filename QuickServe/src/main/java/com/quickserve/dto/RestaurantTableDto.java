@@ -1,10 +1,16 @@
 package com.quickserve.dto;
 
 import com.quickserve.entity.TableStatus;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 public class RestaurantTableDto {
 
 	private Long id;
+	@NotNull(message = "Table number is required")
+	@Min(value = 1, message = "Table number must be at least 1")
+	@Max(value = 50, message = "Table number must be at most 50")
 	private Integer tableNumber;
 	private boolean active = true;
 	private TableStatus status = TableStatus.AVAILABLE;

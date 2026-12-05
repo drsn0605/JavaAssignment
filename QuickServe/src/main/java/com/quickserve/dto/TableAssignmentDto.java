@@ -1,11 +1,17 @@
 package com.quickserve.dto;
 
 import java.time.LocalDateTime;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class TableAssignmentDto {
 
 	private Long id;
-    private Long waiterId;   
+    @NotNull(message = "Waiter ID is required")
+    @Positive(message = "Waiter ID must be positive")
+    private Long waiterId;
+    @NotNull(message = "Restaurant table ID is required")
+    @Positive(message = "Restaurant table ID must be positive")
     private Long restaurantTableId;
     
     //Why are we using waiterId and tableId instead of objects(in entity we user Waiter waiter- which is object) ?
